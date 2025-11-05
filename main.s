@@ -158,15 +158,14 @@ notas_1 DCD 0, 164, 165, 145, 138, 130, 123, 116, 109, 103, 97, 92, 87, 0
 notas_2 DCD 0, 327, 310, 291, 275, 260, 245, 231, 218, 206, 194, 183, 173, 0
 	
 ;-----------------------------------------------------------------------------------
-; TABELA DA MELODIA "DÓ RÉ MI FÁ FÁ FÁ SOL RÉ DÓ RÉ RÉ RÉ DÓ SOL FÁ MI MI MI DÓ RÉ MI FÁ FÁ FÁ"
+; TABELA DA MELODIA "DÓ RÉ MI FÁ FÁ FÁ DÓ RÉ DÓ RÉ RÉ RÉ DÓ SOL FÁ MI MI MI DÓ RÉ MI FÁ FÁ FÁ"
 ;-----------------------------------------------------------------------------------
 	AREA MELODIA, DATA, READONLY
 	
-; Valores PSC (Prescaler) para cada nota da melodia
-; Sequência: Dó Ré Mi | Fá Fá Fá | Sol Ré | Dó Ré Ré Ré | Dó Sol | Fá Mi Mi Mi | Dó Ré Mi | Fá Fá Fá
-; Usando valores da oitava 2 (notas mais graves)
-; Dó=260, Ré=245, Mi=231, Fá=218, Sol=206
-melodia_psc DCD 260, 245, 231, 218, 218, 218, 206, 245, 260, 245, 245, 245, 260, 206, 218, 231, 231, 231, 260, 245, 231, 218, 218, 218
+; Índices das notas na tabela de notas (funciona para ambas oitavas)
+; Sequência: Dó Ré Mi | Fá Fá Fá | Dó Ré | Dó Ré Ré Ré | Dó Sol | Fá Mi Mi Mi | Dó Ré Mi | Fá Fá Fá
+; Dó=5, Ré=6, Mi=7, Fá=8, Sol=9
+melodia_notas DCD 5, 6, 7, 8, 8, 8, 5, 6, 5, 6, 6, 6, 5, 9, 8, 7, 7, 7, 5, 6, 7, 8, 8, 8
 
 ; Durações ajustadas para criar ritmo musical (unidades de tempo)
 ; Estrutura: ascendente curto | tripla igual | binário | tripla igual | binário | tripla igual | ascendente | tripla final
@@ -520,10 +519,19 @@ identifica_tecla
 	LTORG
 
 chama_melodia
-    PUSH {LR, R0, R1, R2, R3, R4, R5, R6, R7, R8}
+    PUSH {LR, R0, R1, R2, R3, R4, R5, R6, R7, R8, R9}
 
+    ; Seleciona a tabela de notas baseada na oitava (R10)
+    CMP R10, #2              ; Verifica a oitava selecionada
+    BEQ melodia_oitava2
+    LDR R9, =notas_1         ; Oitava 1 (mais aguda)
+    B inicia_melodia
+melodia_oitava2
+    LDR R9, =notas_2         ; Oitava 2 (mais grave)
+
+inicia_melodia
     LDR R0, =TIM3_PSC        ; registrador PSC (controla a frequência)
-    LDR R1, =melodia_psc     ; tabela de notas (PSC das notas)
+    LDR R1, =melodia_notas   ; tabela de índices das notas
     LDR R2, =melodia_dur     ; tabela de durações
     MOV R3, #24              ; número de notas no vetor (24 notas na melodia)
     MOV R6, #0               ; índice
@@ -534,7 +542,8 @@ loop_melodia
     BEQ fim_melodia
 
     ; --- pega a nota ---
-    LDR R4, [R1, R6, LSL #2] ; PSC da nota
+    LDR R5, [R1, R6, LSL #2] ; Índice da nota (5=Dó, 6=Ré, etc)
+    LDR R4, [R9, R5, LSL #2] ; PSC da nota da tabela selecionada
     MOV R8, R4               ; R8 = salva nota atual para comparação
     STR R4, [R0]             ; coloca no registrador do timer
 
@@ -566,7 +575,7 @@ apenas_delay
     B loop_melodia
 
 fim_melodia
-    POP {R8, R7, R6, R5, R4, R3, R2, R1, R0, LR}
+    POP {R9, R8, R7, R6, R5, R4, R3, R2, R1, R0, LR}
     B volta
 
 toca_nota
