@@ -519,39 +519,29 @@ identifica_tecla
 	LTORG
 
 chama_melodia
-    PUSH {LR, R0, R1, R2, R3, R4, R5, R6, R7, R8, R9}
+    PUSH {LR, R1, R2, R3, R4, R6, R7, R8}
 
-    ; Seleciona a tabela de notas baseada na oitava (R10)
-    CMP R10, #2              ; Verifica a oitava selecionada
-    BEQ melodia_oitava2
-    LDR R9, =notas_1         ; Oitava 1 (mais aguda)
-    B inicia_melodia
-melodia_oitava2
-    LDR R9, =notas_2         ; Oitava 2 (mais grave)
-
-inicia_melodia
-    LDR R0, =TIM3_PSC        ; registrador PSC (controla a frequência)
-    LDR R1, =melodia_notas   ; tabela de índices das notas
+    LDR R1, =melodia_notas   ; tabela de teclas (5=Dó, 6=Ré, 7=Mi, 8=Fá, 9=Sol)
     LDR R2, =melodia_dur     ; tabela de durações
     MOV R3, #24              ; número de notas no vetor (24 notas na melodia)
     MOV R6, #0               ; índice
-    MOV R7, #0               ; R7 = nota anterior (inicia com 0)
+    MOV R7, #0               ; R7 = tecla anterior (inicia com 0)
 
 loop_melodia
     CMP R6, R3
     BEQ fim_melodia
 
-    ; --- pega a nota ---
-    LDR R5, [R1, R6, LSL #2] ; Índice da nota (5=Dó, 6=Ré, etc)
-    LDR R4, [R9, R5, LSL #2] ; PSC da nota da tabela selecionada
-    MOV R8, R4               ; R8 = salva nota atual para comparação
-    STR R4, [R0]             ; coloca no registrador do timer
+    ; --- pega a tecla/nota ---
+    LDR R4, [R1, R6, LSL #2] ; Número da tecla (5=SW5/Dó, 6=SW6/Ré, etc)
+    MOV R8, R4               ; R8 = salva tecla atual para comparação
+    
+    ; Chama toca_nota_melodia (usa mesma lógica de toca_nota)
+    BL toca_nota_melodia     ; configura o PSC baseado na tecla e oitava
 
-    ; --- pega a dura��o ---
-    LDR R5, [R2, R6, LSL #2] ; dura��o da nota
-    MOV R4, R5               ; passa dura��o p/ delay_musical
-
-    ; se a nota ? 0 toca, sen�o pausa
+    ; --- pega a duração ---
+    LDR R4, [R2, R6, LSL #2] ; duração da nota
+    
+    ; se a nota é 0, não toca som
     CMP R4, #0
     BEQ apenas_delay
 
@@ -560,23 +550,55 @@ apenas_delay
     BL delay_musical         ; espera proporcional à duração
 
     ; --- Pausa entre notas para separá-las ---
+    LDR R0, =TIM3_PSC        ; R0 = endereço do PSC
     MOV R4, #0               ; Zera o PSC (silêncio)
     STR R4, [R0]             ; Desliga o som
     
     ; Verifica se a próxima nota é igual à atual
-    CMP R8, R7               ; Compara nota atual com nota anterior
+    CMP R8, R7               ; Compara tecla atual com tecla anterior
     MOVEQ R4, #4             ; Se igual, pausa maior (4 unidades)
     MOVNE R4, #2             ; Se diferente, pausa normal (2 unidades)
     BL delay_musical         ; Delay entre notas
     
-    MOV R7, R8               ; Salva nota atual como nota anterior
+    MOV R7, R8               ; Salva tecla atual como tecla anterior
 
     ADD R6, R6, #1
     B loop_melodia
 
 fim_melodia
-    POP {R9, R8, R7, R6, R5, R4, R3, R2, R1, R0, LR}
+    POP {R8, R7, R6, R4, R3, R2, R1, LR}
     B volta
+
+toca_nota_melodia
+	; Versão de toca_nota que retorna (sem B volta)
+	; R4 = número da tecla (5, 6, 7, 8, 9, etc)
+	PUSH {LR, R0, R1, R2, R3, R5, R6}
+	
+	CMP R10, #2    ; Verifica a oitava selecionada
+	BEQ usa_notas2_melodia
+	
+	LDR R1,=notas_1+4  ; Seleciona tabela da oitava 1
+	B seleciona_nota_melodia
+	
+usa_notas2_melodia
+	LDR R1,=notas_2+4  ; Seleciona tabela da oitava 2
+	
+seleciona_nota_melodia
+	LDR R0,=TIM3_PSC  ; Carrega o endereço do registrador PSC
+	LDR R2,=teclas    ; Carrega o endereço da tabela de teclas
+	MOV R3, #0        ; Inicializa contador
+	MOV R5, #0        ; Inicializa valor da tecla
+loop_tecla_melodia
+	LDR R5, [R2, R3, LSL #2] ; Carrega a tecla correspondente
+	CMP R5, R4               ; Compara a tecla com a nota
+	ADDNE R3, R3, #1         ; Se não for a tecla, soma 1 ao contador
+	BNE loop_tecla_melodia   ; Continua procurando
+	
+	LDR R6, [R1, R3, LSL #2] ; Carrega o valor do PSC correspondente
+	STR R6, [R0]             ; Configura o PSC
+	
+	POP {R6, R5, R3, R2, R1, R0, LR}
+	BX LR                    ; Retorna para quem chamou
 
 toca_nota
 		PUSH {LR, R0, R1, R2, R3, R4, R5, R6}
