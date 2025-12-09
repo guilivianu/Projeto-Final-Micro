@@ -1,7 +1,7 @@
 ;===================================================================================
 ; PROJETO FINAL - SINTETIZADOR MUSICAL COM STM32F103
 ;===================================================================================
-; Status: Testado, funcionando teclado e SW12 (toca música Star Wars)
+; Status: Testado, funcionando teclado e SW12 (toca música Dó Ré Mi Fá)
 ; TODO: Melhorar a reprodução da melodia
 ;===================================================================================
 
@@ -72,7 +72,7 @@ SW8 		EQU 0xFFF7		; Botão 8 - Toca nota musical (bit 3=0)
 SW9 		EQU 0xFFEF		; Botão 9 - Toca nota musical (bit 4=0)
 SW10 		EQU 0xFEFF		; Botão 10 - Toca nota musical (bit 8=0)
 SW11 		EQU 0xFDFF		; Botão 11 - Toca nota musical (bit 9=0)
-SW12 		EQU 0xF7FF		; Botão 12 - ESPECIAL: Toca melodia Star Wars (bit 11=0)
+SW12 		EQU 0xF7FF		; Botão 12 - ESPECIAL: Toca melodia Dó Ré Mi Fá (bit 11=0)
 SW13 		EQU 0xFBFF		; Botão 13 - Toca nota musical (bit 10=0)
 SW14 		EQU 0xFF7F		; Botão 14 - Toca nota musical (bit 7=0)
 SW15 		EQU 0x7FFF		; Botão 15 - Toca nota musical (bit 15=0)
@@ -215,7 +215,7 @@ volta
 	BEQ diminui_t				; Sim -> diminui timbre
 	
 	CMP 	R8, #12          		; Tecla 12 (SW12) pressionada?
-	BEQ.W 	chama_melodia    		; Sim -> toca melodia Star Wars (branch longo)
+	BEQ.W 	chama_melodia    		; Sim -> toca melodia Dó Ré Mi Fá (branch longo)
 
 	;-----------------------------------------------------------------------------------
 	; TOCA NOTA MUSICAL NORMAL
@@ -393,123 +393,123 @@ identifica_tecla
 	MOV R8, #0				; R8 = número da tecla (0 = nenhuma)
 	
 	;Testa se SW1 est� pressionada (B)
-	MOV R3, #SW1
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #1
+	MOV R3, #SW1			; Carrega o padrão de bits do botão SW1
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #1			; Se forem iguais (EQ), define R8 = 1 (código da tecla SW1)
  
  ;Testa se SW2 est� pressionada (B)
-	MOV R3, #SW2
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #2
+	MOV R3, #SW2			; Carrega o padrão de bits do botão SW2
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #2			; Se forem iguais (EQ), define R8 = 2 (código da tecla SW2)
  
  ;Testa se SW3 est� pressionada (B)
-	MOV R3, #SW3
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #3
+	MOV R3, #SW3			; Carrega o padrão de bits do botão SW3
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #3			; Se forem iguais (EQ), define R8 = 3 (código da tecla SW3)
  
  ;Testa se SW4 est� pressionada (B)
-	MOV R3, #SW4
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #4
+	MOV R3, #SW4			; Carrega o padrão de bits do botão SW4
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #4			; Se forem iguais (EQ), define R8 = 4 (código da tecla SW4)
 	
  ;Testa se SW5 est� pressionada (B)
-	MOV R3, #SW5
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #5
+	MOV R3, #SW5			; Carrega o padrão de bits do botão SW5
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #5			; Se forem iguais (EQ), define R8 = 5 (código da tecla SW5)
 	
  ;Testa se SW6 est� pressionada (B)
-	MOV R3, #SW6
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #6
+	MOV R3, #SW6			; Carrega o padrão de bits do botão SW6
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #6			; Se forem iguais (EQ), define R8 = 6 (código da tecla SW6)
  
  ;Testa se SW7 est� pressionada (B)
-	MOV R3, #SW7
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #7
+	MOV R3, #SW7			; Carrega o padrão de bits do botão SW7
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #7			; Se forem iguais (EQ), define R8 = 7 (código da tecla SW7)
  
  ;Testa se SW8 est� pressionada (A)
-	MOV R3, #SW8
-	MOV R5, #MASKA
-	AND R3, R3, R5
-	CMP R0,R3
-	MOVEQ R8, #8
+	MOV R3, #SW8			; Carrega o padrão de bits do botão SW8
+	MOV R5, #MASKA			; Carrega a máscara para limpar bits irrelevantes do Porto A
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R0,R3			; Compara a leitura atual do Porto A (R0) com o padrão do botão (R3)
+	MOVEQ R8, #8			; Se forem iguais (EQ), define R8 = 8 (código da tecla SW8)
  
  ;Testa se SW9 est� pressionada (A)
-	MOV R3, #SW9
-	MOV R5, #MASKA
-	AND R3, R3, R5
-	CMP R0,R3
-	MOVEQ R8, #9
+	MOV R3, #SW9			; Carrega o padrão de bits do botão SW9
+	MOV R5, #MASKA			; Carrega a máscara para limpar bits irrelevantes do Porto A
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R0,R3			; Compara a leitura atual do Porto A (R0) com o padrão do botão (R3)
+	MOVEQ R8, #9			; Se forem iguais (EQ), define R8 = 9 (código da tecla SW9)
  
  ;Testa se SW10 est� pressionada (B)
-	MOV R3, #SW10
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #10
+	MOV R3, #SW10			; Carrega o padrão de bits do botão SW10
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #10			; Se forem iguais (EQ), define R8 = 10 (código da tecla SW10)
  
  ;Testa se SW11 est� pressionada (B)
-	MOV R3, #SW11
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #11
+	MOV R3, #SW11			; Carrega o padrão de bits do botão SW11
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #11			; Se forem iguais (EQ), define R8 = 11 (código da tecla SW11)
 	
 ;Testa se SW12 est� pressionada (B)
-	MOV R3, #SW12
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #12
+	MOV R3, #SW12			; Carrega o padrão de bits do botão SW12
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #12			; Se forem iguais (EQ), define R8 = 12 (código da tecla SW12)
  
  ;Testa se SW13 est� pressionada (B)
-	MOV R3, #SW13
-	MOV R5, #MASKB
-	AND R3, R3, R5
-	CMP R2,R3
-	MOVEQ R8, #13
+	MOV R3, #SW13			; Carrega o padrão de bits do botão SW13
+	MOV R5, #MASKB			; Carrega a máscara para limpar bits irrelevantes do Porto B
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R2,R3			; Compara a leitura atual do Porto B (R2) com o padrão do botão (R3)
+	MOVEQ R8, #13			; Se forem iguais (EQ), define R8 = 13 (código da tecla SW13)
  
  ;Testa se SW14 est� pressionada (A)
-	MOV R3, #SW14
-	MOV R5, #MASKA
-	AND R3, R3, R5
-	CMP R0,R3
-	MOVEQ R8, #14
+	MOV R3, #SW14			; Carrega o padrão de bits do botão SW14
+	MOV R5, #MASKA			; Carrega a máscara para limpar bits irrelevantes do Porto A
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R0,R3			; Compara a leitura atual do Porto A (R0) com o padrão do botão (R3)
+	MOVEQ R8, #14			; Se forem iguais (EQ), define R8 = 14 (código da tecla SW14)
 	
 ;Testa se SW15 est� pressionada (C)
-	MOV R3, #SW15
-	MOV R5, #MASKC
-	AND R3, R3, R5
-	CMP R11,R3
-	MOVEQ R8, #15
+	MOV R3, #SW15			; Carrega o padrão de bits do botão SW15
+	MOV R5, #MASKC			; Carrega a máscara para limpar bits irrelevantes do Porto C
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R11,R3			; Compara a leitura atual do Porto C (R11) com o padrão do botão (R3)
+	MOVEQ R8, #15			; Se forem iguais (EQ), define R8 = 15 (código da tecla SW15)
 
 ;Testa se SW16 est� pressionada (C)
-	MOV R3, #SW16
-	MOV R5, #MASKC
-	AND R3, R3, R5
-	CMP R11,R3
-	MOVEQ R8, #16
+	MOV R3, #SW16			; Carrega o padrão de bits do botão SW16
+	MOV R5, #MASKC			; Carrega a máscara para limpar bits irrelevantes do Porto C
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R11,R3			; Compara a leitura atual do Porto C (R11) com o padrão do botão (R3)
+	MOVEQ R8, #16			; Se forem iguais (EQ), define R8 = 16 (código da tecla SW16)
 	
 ;Testa se SW17 est� pressionada (C)
-	MOV R3, #SW17
-	MOV R5, #MASKC
-	AND R3, R3, R5
-	CMP R11,R3
-	MOVEQ R8, #17
+	MOV R3, #SW17			; Carrega o padrão de bits do botão SW17
+	MOV R5, #MASKC			; Carrega a máscara para limpar bits irrelevantes do Porto C
+	AND R3, R3, R5			; Aplica a máscara ao padrão do botão
+	CMP R11,R3			; Compara a leitura atual do Porto C (R11) com o padrão do botão (R3)
+	MOVEQ R8, #17			; Se forem iguais (EQ), define R8 = 17 (código da tecla SW17)
 	
 	POP{R11, R5, R3, R2, R1}
 	
@@ -633,189 +633,238 @@ loop_tecla
 config_inicial
 	PUSH{LR}
 	
+	; Habilita clock para TIM2 e TIM3
 	LDR R0,=RCC_APB1ENR
 	LDR R1,[R0]
-	ORR R1,R1,#0x03
+	ORR R1,R1,#0x03			; Bit 0 (TIM2) e Bit 1 (TIM3) = 1
 	STR R1,[R0]         
 
+	; Configura período do Timer 3
 	LDR R0,=TIM3_ARR    
-	LDR R1,=ARR   
+	LDR R1,=ARR   			; Carrega valor de Auto-Reload (420)
 	STR R1,[R0]         
 
+	; Configura modo PWM no canal 3
 	LDR R0,=TIM3_CCMR2  
-	LDR R1,=0x0068      
+	LDR R1,=0x0068      	; PWM Mode 1, Preload Enable
 	STR R1,[R0]         
 
+	; Habilita saída do canal 3
 	LDR R0,=TIM3_CCER   
-	LDR R1,=0x0100     
+	LDR R1,=0x0100     		; CC3E = 1 (Capture/Compare 3 Output Enable)
 	STR R1,[R0]         
 
+	; Define Duty Cycle inicial
 	LDR R0,=TIM3_CCR3   
-	MOV R1,#50			
+	MOV R1,#50				; Duty cycle inicial (~12%)
 	STR R1,[R0]         
 
+	; Habilita contagem do Timer 3
 	LDR R0,=TIM3_CR1    
-	MOV R1,#0x01        
+	MOV R1,#0x01        	; CEN = 1 (Counter Enable)
 	STR R1,[R0]         
 	
+	; Habilita clock para GPIOs e AFIO
 	LDR R1,=RCC_APB2ENR
 	LDR R0,[R1]
-	ORR R0,R0, #hab_gpio_afio 
+	ORR R0,R0, #hab_gpio_afio 	; Habilita GPIOA, GPIOB, GPIOC e AFIO
 	STR R0,[R1] 
 
+	; Desabilita JTAG para liberar pinos PB3, PB4, PA15
 	LDR R1,=AFIO_MAPR 
-	LDR R0,=JTAG_GPIO 
+	LDR R0,=JTAG_GPIO 		; SWJ_CFG = 010 (JTAG-DP Disabled and SW-DP Enabled)
 	STR R0,[R1] 
 
+	; Configura GPIOA (LCD e Botões)
 	LDR R1,=GPIOA_CRL
-	LDR R0,=0x43344333
+	LDR R0,=0x43344333		; Configura pinos PA0-PA7
 	STR R0,[R1]
 	LDR R1,=GPIOA_CRH
-	LDR R0,=0x34433443 
+	LDR R0,=0x34433443 		; Configura pinos PA8-PA15
 	STR R0,[R1]
 
+	; Configura GPIOB (PWM e Botões)
 	LDR R1,=GPIOB_CRL
-	LDR R0,=0x4444444B 
+	LDR R0,=0x4444444B 		; PB0 = Alt Func Push-Pull (PWM), outros Input
 	STR R0,[R1]
 	LDR R1,=GPIOB_CRH
-	LDR R0,=0x44444444 
+	LDR R0,=0x44444444 		; PB8-PB15 = Input Floating
 	STR R0,[R1]
  
+	; Configura GPIOC (Botões)
 	LDR R1,=GPIOC_CRL
-	LDR R0,=0x44444444 
+	LDR R0,=0x44444444 		; PC0-PC7 = Input Floating
 	STR R0,[R1]
 	LDR R1,=GPIOC_CRH
-	LDR R0,=0x44444444 
+	LDR R0,=0x44444444 		; PC8-PC15 = Input Floating
 	STR R0,[R1]
 	
-	MOV R4, #0x01   
+	; Inicializa LCD
+	MOV R4, #0x01   		; Comando Clear Display
 	BL lcd_command  
-	BL lcd_init
+	BL lcd_init				; Sequência de inicialização do LCD
 
 	POP{LR}
 	BX LR
 	
 	
 lcd_command
-	;seta como o lcd deve se comportar, ou seja mostrar primeiro mostra os bits - significativos e depois os + significativos
+	; Envia um comando de 8 bits para o LCD em modo 4 bits
+	; R4 = Comando a ser enviado
 	PUSH {LR,R4,R5,R7,R8,R10,R11}
-	;nibble mais significativo
-	AND R5,R4,#0xF0 ;elimina o nible menos significativo
-	LSR R5,R5,#4
-	AND R7,R5,#0x08 ;separando o bit 7
-	LSL R10,R7,#8
-	AND R7,R5,#0x04 ;separando o bit 6
-	LSL R7,R7,#3
+	
+	; --- Envia Nibble Mais Significativo (Bits 7-4) ---
+	AND R5,R4,#0xF0 		; Isola o nibble superior
+	LSR R5,R5,#4			; Desloca para a posição 0-3
+	
+	; Mapeamento dos bits para os pinos do GPIOA (Layout específico da placa)
+	; Bit 3 (Original D7) -> PA11
+	AND R7,R5,#0x08 		; Isola bit 3 (D7)
+	LSL R10,R7,#8			; Desloca para posição 11 (PA11)
+	
+	; Bit 2 (Original D6) -> PA5
+	AND R7,R5,#0x04 		; Isola bit 2 (D6)
+	LSL R7,R7,#3			; Desloca para posição 5 (PA5)
+	ORR R10,R10,R7			; Combina com resultado anterior
+	
+	; Bit 1 (Original D5) -> PA6
+	AND R7,R5,#0x02 		; Isola bit 1 (D5)
+	LSL R7,R7,#5			; Desloca para posição 6 (PA6)
+	ORR R10,R10,R7			; Combina
+	
+	; Bit 0 (Original D4) -> PA8
+	AND R7,R5,#0x01 		; Isola bit 0 (D4)
+	LSL R7,R7,#8			; Desloca para posição 8 (PA8)
+	ORR R10,R10,R7			; Combina (R10 agora tem os bits nos lugares certos para ODR)
+ 
+	LDR R11,=LCD_RS			; Carrega bit do RS
+	BIC R10,R10,R11			; RS = 0 (Modo Comando)
+	BIC R10, R10, #LCD_EN		; EN = 0 (Garante Enable baixo)
+	LDR R8,=GPIOA_ODR		; Endereço do ODR
+	STR R10,[R8] 			; Escreve dados e controle nos pinos
+	BL delay 				; Espera estabilizar
+	
+	ORR R10,R10, #LCD_EN 	; EN = 1 (Pulso de Enable - Subida)
+	STR R10,[R8]			; Efetiva EN=1
+	BL delay 				; Espera tempo mínimo do Enable
+	
+	BIC R10,R10,#LCD_EN		; EN = 0 (Pulso de Enable - Descida)
+	STR R10,[R8] 			; Efetiva EN=0 (LCD lê os dados na descida)
+	BL delay 				; Espera tempo de hold
+ 
+ ; --- Envia Nibble Menos Significativo (Bits 3-0) ---
+	AND R5,R4,#0x0F			; Isola o nibble inferior
+	
+	; Mapeamento dos bits (mesma lógica anterior)
+	; Bit 3 (Original D3) -> PA11
+	AND R7,R5,#0x08 		; Isola bit 3
+	LSL R10,R7,#8			; Desloca para PA11
+	
+	; Bit 2 (Original D2) -> PA5
+	AND R7,R5,#0x04 		; Isola bit 2
+	LSL R7,R7,#3			; Desloca para PA5
 	ORR R10,R10,R7
-	AND R7,R5,#0x02 ;separando o bit 5
-	LSL R7,R7,#5
+	
+	; Bit 1 (Original D1) -> PA6
+	AND R7,R5,#0x02 		; Isola bit 1
+	LSL R7,R7,#5			; Desloca para PA6
 	ORR R10,R10,R7
-	AND R7,R5,#0x01 ;separando o bit 4
-	LSL R7,R7,#8
+	
+	; Bit 0 (Original D0) -> PA8
+	AND R7,R5,#0x01 		; Isola bit 0
+	LSL R7,R7,#8			; Desloca para PA8
 	ORR R10,R10,R7
  
-	LDR R11,=LCD_RS
-	BIC R10,R10,R11
-	BIC R10, R10, #LCD_EN
-	LDR R8,=GPIOA_ODR
-	STR R10,[R8] ;EN=0, RS=0
-	BL delay ;minimo 40ns
-	ORR R10,R10, #LCD_EN ;EN=1, RS=0, RW=0
-	STR R10,[R8]
-	BL delay ;minimo 230ns
-	BIC R10,R10,#LCD_EN
-	STR R10,[R8] ;EN=0, RS=0, RW=0
-	BL delay ;minimo 10ns
- 
- ;nible menos significativos
-	AND R5,R4,#0x0F
-	AND R7,R5,#0x08 ;separando o bit 7
-	LSL R10,R7,#8
-	AND R7,R5,#0x04 ;separando o bit 6
-	LSL R7,R7,#3
-	ORR R10,R10,R7
-	AND R7,R5,#0x02 ;separando o bit 5
-	LSL R7,R7,#5
-	ORR R10,R10,R7
-	AND R7,R5,#0x01 ;separando o bit 4
-	LSL R7,R7,#8
-	ORR R10,R10,R7
- 
-	LDR R11,=LCD_RS
-	BIC R10,R10,R11        ; RS=0 para comando (corrigido)
+ 	LDR R11,=LCD_RS
+	BIC R10,R10,R11        	; RS=0 para comando
 	BIC R10, R10, #LCD_EN
 	LDR R9,=GPIOA_ODR
-	STR R10,[R8]           ; EN=0, RS=0, RW=0
-	BL delay ;minimo 40ns
+	STR R10,[R8]           	; EN=0, RS=0, RW=0
+	BL delay 				; Espera minimo 40ns
 	BIC R10, R10, R11
 	STR R10,[R8]
-	BL delay ;minimo 40ns
-	ORR R10,R10, #LCD_EN ;EN=1, RS=0, RW=0
+	BL delay 				; Espera minimo 40ns
+	ORR R10,R10, #LCD_EN 	; EN=1, RS=0, RW=0
 	STR R10,[R8]
-	BL delay ;minimo 230ns
+	BL delay 				; Espera minimo 230ns
 	BIC R10,R10,#LCD_EN
 	STR R10,[R8]
-	BL delay ;minimo 10ns
+	BL delay 				; Espera minimo 10ns
 	POP {R11,R10,R8,R7,R5,R4,LR}
 	BX LR
-
-
 lcd_data
-	;Mandar dados (caracteres ASCII) para o LCD. Por exemplo para mostrar'A', '1' ou '%' no display, o valor em R4 cont�m o c�digo ASCII do caractere, e o lcd_data faz o envio
+	; Envia dados (caracteres ASCII) para o LCD
+	; R4 = Código ASCII do caractere a ser enviado
 	PUSH {LR,R4,R5,R7,R8,R10,R11}
-	AND R5,R4,#0xF0 ;elimina o nible menos significativo
-	LSR R5,R5,#4
-	AND R7,R5,#0x08 ;separando o bit 7
-	LSL R10,R7,#8
-	AND R7,R5,#0x04 ;separando o bit 6
-	LSL R7,R7,#3
+	
+	; --- Envia Nibble Mais Significativo (Bits 7-4) ---
+	AND R5,R4,#0xF0 		; Isola o nibble superior
+	LSR R5,R5,#4			; Desloca para a posição 0-3
+	
+	; Mapeamento dos bits para GPIOA
+	AND R7,R5,#0x08 		; Isola bit 7
+	LSL R10,R7,#8			; Desloca para PA11
+	
+	AND R7,R5,#0x04 		; Isola bit 6
+	LSL R7,R7,#3			; Desloca para PA5
 	ORR R10,R10,R7
-	AND R7,R5,#0x02 ;separando o bit 5
-	LSL R7,R7,#5
+	
+	AND R7,R5,#0x02 		; Isola bit 5
+	LSL R7,R7,#5			; Desloca para PA6
 	ORR R10,R10,R7
-	AND R7,R5,#0x01 ;separando o bit 4
-	LSL R7,R7,#8
+	
+	AND R7,R5,#0x01 		; Isola bit 4
+	LSL R7,R7,#8			; Desloca para PA8
 	ORR R10,R10,R7
-
 
 	LDR R11,=LCD_RS
-	ORR R10, R10, R11
-	BIC R10, R10, #LCD_EN
+	ORR R10, R10, R11		; RS = 1 (Modo Dados)
+	BIC R10, R10, #LCD_EN	; EN = 0
 	LDR R8,=GPIOA_ODR
-	STR R10,[R8] ;EN=0, RS=1, RW=1
-	BL delay ;minimo 40ns
-	ORR R10,R10, #LCD_EN ;EN=1, RS=0, RW=0
+	STR R10,[R8] 			; Escreve dados e controle
+	BL delay 				; Espera estabilizar
+	
+	ORR R10,R10, #LCD_EN 	; EN = 1 (Pulso de Enable - Subida)
 	STR R10,[R8]
-	BL delay ;minimo 230ns
-	BIC R10,R10,#LCD_EN
+	BL delay 				; Espera tempo mínimo
+	
+	BIC R10,R10,#LCD_EN		; EN = 0 (Pulso de Enable - Descida)
 	STR R10,[R8]
-	BL delay ;minimo 10ns
+	BL delay 				; Espera tempo de hold
 
-
-	AND R5,R4,#0x0F
-	AND R7,R5,#0x08 ;separando o bit 7
-	LSL R10,R7,#8
-	AND R7,R5,#0x04 ;separando o bit 6
-	LSL R7,R7,#3
+	; --- Envia Nibble Menos Significativo (Bits 3-0) ---
+	AND R5,R4,#0x0F			; Isola o nibble inferior
+	
+	; Mapeamento dos bits para GPIOA
+	AND R7,R5,#0x08 		; Isola bit 3
+	LSL R10,R7,#8			; Desloca para PA11
+	
+	AND R7,R5,#0x04 		; Isola bit 2
+	LSL R7,R7,#3			; Desloca para PA5
 	ORR R10,R10,R7
-	AND R7,R5,#0x02 ;separando o bit 5
-	LSL R7,R7,#5
+	
+	AND R7,R5,#0x02 		; Isola bit 1
+	LSL R7,R7,#5			; Desloca para PA6
 	ORR R10,R10,R7
-	AND R7,R5,#0x01 ;separando o bit 4
-	LSL R7,R7,#8
+	
+	AND R7,R5,#0x01 		; Isola bit 0
+	LSL R7,R7,#8			; Desloca para PA8
 	ORR R10,R10,R7
  
-	ORR R10, R10, R11
-	BIC R10, R10, #LCD_EN
+	ORR R10, R10, R11		; RS = 1 (Modo Dados)
+	BIC R10, R10, #LCD_EN	; EN = 0
 	LDR R8,=GPIOA_ODR
-	STR R10,[R8] ;EN=0, RS=1, RW=1
-	BL delay ;minimo 40ns
-	ORR R10,R10, #LCD_EN ;EN=1, RS=0, RW=0
+	STR R10,[R8] 			; Escreve dados e controle
+	BL delay 				; Espera estabilizar
+	
+	ORR R10,R10, #LCD_EN 	; EN = 1 (Pulso de Enable - Subida)
 	STR R10,[R8]
-	BL delay ;minimo 230ns
-	BIC R10,R10,#LCD_EN
+	BL delay 				; Espera tempo mínimo
+	
+	BIC R10,R10,#LCD_EN		; EN = 0 (Pulso de Enable - Descida)
 	STR R10,[R8]
-	BL delay ;minimo 10ns
+	BL delay 				; Espera tempo de hold
+	
 	POP {R11,R10,R8,R7,R5,R4,LR}
 	BX LR
 
@@ -843,9 +892,9 @@ delay_musical
     MOV R0, R4
 
 dml_outer
-    MOV R1, #200        ; ajuste fino do tempo externo (aumentado para notas mais lentas)
+    MOV R1, #200        	; Ajuste fino do tempo externo (aumentado para notas mais lentas)
 dml_mid
-    MOV R2, #2000      ; ajuste grosso do tempo interno (aumentado para mais delay)
+    MOV R2, #2000      		; Ajuste grosso do tempo interno (aumentado para mais delay)
 dml_inner
     SUBS R2, R2, #1
     BNE dml_inner
@@ -862,9 +911,9 @@ dml_inner
     
 delay
 	PUSH {LR,R0,R1}
-	LDR R0,= 1          ; R0 = 1, modify for different delays
+	LDR R0,= 1          		; R0 = 1, modifica para diferentes delays
 d_L1 
-	LDR R1,= 10000      ; R1 = inner loop count
+	LDR R1,= 10000      		; R1 = contagem do loop interno
 d_L2 
 	SUBS R1,R1,#1 
 	BNE d_L2 
